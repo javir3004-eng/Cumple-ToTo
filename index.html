@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Happy Birthday, Developer!</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Consolas, monospace;
+}
+
+body{
+    background:#000;
+    overflow:hidden;
+    color:#00ff99;
+}
+
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:-1;
+}
+
+.container{
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:20px;
+}
+
+.card{
+    background:rgba(0,0,0,.75);
+    border:2px solid #00ff99;
+    border-radius:20px;
+    padding:40px;
+    width:85%;
+    max-width:850px;
+    box-shadow:0 0 30px #00ff99;
+}
+
+h1{
+    font-size:3rem;
+    color:#00ff99;
+    text-shadow:0 0 15px #00ff99;
+    margin-bottom:20px;
+}
+
+h2{
+    color:white;
+    margin-bottom:20px;
+}
+
+.typing{
+    font-size:1.2rem;
+    white-space:nowrap;
+    overflow:hidden;
+    border-right:3px solid #00ff99;
+    width:0;
+    animation:typing 6s steps(70,end) forwards,
+              blink .8s infinite;
+    margin:auto;
+}
+
+@keyframes typing{
+    to{width:100%;}
+}
+
+@keyframes blink{
+    50%{border-color:transparent;}
+}
+
+.code{
+    text-align:left;
+    background:#111;
+    margin-top:30px;
+    padding:20px;
+    border-radius:10px;
+    color:#00ff66;
+    line-height:1.7;
+}
+
+button{
+    margin-top:30px;
+    padding:15px 35px;
+    font-size:18px;
+    background:#00ff99;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    transition:.3s;
+    font-weight:bold;
+}
+
+button:hover{
+    transform:scale(1.1);
+    background:white;
+}
+
+#hidden{
+    display:none;
+    margin-top:30px;
+    font-size:22px;
+    color:#fff;
+    animation:fade 2s;
+}
+
+@keyframes fade{
+from{opacity:0;}
+to{opacity:1;}
+}
+
+.footer{
+    margin-top:30px;
+    color:#888;
+    font-size:14px;
+}
+</style>
+
+</head>
+<body>
+
+<canvas id="matrix"></canvas>
+
+<div class="container">
+
+<div class="card">
+
+<h1>🎉 SYSTEM BOOT SUCCESS 🎉</h1>
+
+<h2>Feliz Cumpleaños, ToTo</h2>
+
+<div class="typing">
+> Ejecutando script: birthday.exe ...
+</div>
+
+<div class="code">
+<pre>
+
+Hermano te deseo lo mejor 100pre, gracias por tu amistad y el apoyo que nos brindas,
+que la pases muy bonito, te mando un fuerte abrazo a la distancia.
+Ya nos veremos pronto para celebrar que tengas un bonito dia
+al lado de las personas que quieres.
+
+</pre>
+</div>
+
+<button onclick="showMessage()">
+Compilar Sorpresa 🚀
+</button>
+
+<div id="hidden">
+
+<h2>🎂 ¡COMPILACIÓN EXITOSA! 🎂</h2>
+
+<p>
+No todos entienden líneas de código,
+algoritmos o servidores...
+pero tú conviertes ideas en realidad.
+</p>
+
+<br>
+
+<p>
+Que este nuevo año venga con:
+</p>
+
+<p>
+✔ Cero bugs 🐞</p>
+<p>
+✔ Mucha Lentejita Verde 🍛</p>
+<p>
+✔ Grandes proyectos 💻</p>
+<p>
+✔ Éxitos infinitos 🚀</p>
+<p>
+✔ Y mucha felicidad ❤️</p>
+<p>
+✔ Y muchos cariños de Baloo 🐶</p>
+
+<br>
+
+<h2>¡¡Feliz Cumpleaños Hermanoooooo !!! 🎉🎂🎁</h2>
+
+</div>
+
+<div class="footer">
+console.log("Have an awesome birthday!");
+</div>
+
+</div>
+
+</div>
+
+<script>
+// MATRIX
+const canvas=document.getElementById("matrix");
+const ctx=canvas.getContext("2d");
+
+canvas.height=window.innerHeight;
+canvas.width=window.innerWidth;
+
+const letters="01ABCDEFGHIJKLMNOPQRSTUVWXYZ{}[]<>#$%^&*";
+const fontSize=16;
+const columns=canvas.width/fontSize;
+const drops=[];
+
+for(let x=0;x<columns;x++)
+drops[x]=1;
+
+function draw(){
+
+ctx.fillStyle="rgba(0,0,0,.08)";
+ctx.fillRect(0,0,canvas.width,canvas.height);
+
+ctx.fillStyle="#00ff66";
+ctx.font=fontSize+"px monospace";
+
+for(let i=0;i<drops.length;i++){
+
+const text=letters[Math.floor(Math.random()*letters.length)];
+
+ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+
+if(drops[i]*fontSize>canvas.height && Math.random()>0.975)
+drops[i]=0;
+
+drops[i]++;
+
+}
+
+}
+
+setInterval(draw,35);
+
+function showMessage(){
+
+document.getElementById("hidden").style.display="block";
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<120;i++){
+
+let div=document.createElement("div");
+
+div.innerHTML="🎉";
+
+div.style.position="fixed";
+div.style.left=Math.random()*100+"vw";
+div.style.top="-30px";
+div.style.fontSize=(20+Math.random()*20)+"px";
+div.style.transition="4s linear";
+
+document.body.appendChild(div);
+
+setTimeout(()=>{
+div.style.top="110vh";
+div.style.transform="rotate(720deg)";
+},100);
+
+setTimeout(()=>{
+div.remove();
+},4500);
+
+}
+
+}
+</script>
+
+</body>
+</html>
